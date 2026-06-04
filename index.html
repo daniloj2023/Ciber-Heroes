@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👾 Cyber-Héroes: Entorno Gamificado</title>
+    <!-- Google Fonts: Outfit (Titulares) e Inter (Lectura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER: Panel de Estado del Jugador (Gamificado) -->
+        <header class="player-header">
+            <div class="brand">
+                <span class="logo-icon">👾</span>
+                <h1>Cyber-Héroes</h1>
+            </div>
+            <div class="player-stats">
+                <div class="stat-item level-badge">
+                    <span class="label">NIVEL</span>
+                    <span id="player-level" class="value">1</span>
+                </div>
+                <div class="stat-item xp-container">
+                    <div class="xp-header">
+                        <span class="label">PUNTOS DE EXPERIENCIA</span>
+                        <span id="xp-display" class="value">0 / 600 XP</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="xp-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-item audio-toggle">
+                    <button id="sound-btn" class="icon-btn" title="Activar/Desactivar Sonido">🔊</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            <!-- NAVEGACIÓN LATERAL (Ideal para tablets/PC, convertible a inferior en móvil) -->
+            <nav class="nav-menu">
+                <button class="nav-link active" data-target="inicio">
+                    <span class="nav-icon">🏠</span> <span class="nav-text">Inicio</span>
+                </button>
+                <button class="nav-link" data-target="modulo1">
+                    <span class="nav-icon">👣</span> <span class="nav-text">Módulo 1</span>
+                </button>
+                <button class="nav-link" data-target="modulo2">
+                    <span class="nav-icon">🔍</span> <span class="nav-text">Módulo 2</span>
+                </button>
+                <button class="nav-link" data-target="modulo3">
+                    <span class="nav-icon">🛡️</span> <span class="nav-text">Módulo 3</span>
+                </button>
+                <button class="nav-link" data-target="modulo4">
+                    <span class="nav-icon">👑</span> <span class="nav-text">Módulo 4</span>
+                </button>
+                <button class="nav-link" data-target="logros">
+                    <span class="nav-icon">🏆</span> <span class="nav-text">Medallas</span>
+                </button>
+            </nav>
+
+            <!-- CONTENEDOR DE PÁGINAS -->
+            <main class="content-area">
+                
+                <!-- SECCIÓN: INICIO -->
+                <section id="page-inicio" class="page-section active">
+                    <div class="hero-banner">
+                        <h2>¡BIENVENIDO AL ENTRENAMIENTO, RECLUTA!</h2>
+                        <p>Aprende a proteger tus datos, detectar Fake News y dominar el ciberespacio.</p>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>Tu Misión</h3>
+                        <p>Internet está lleno de retos, diversión y conocimiento, pero también de peligros como estafas, noticias falsas y pérdida de privacidad. En esta plataforma no vas a memorizar textos aburridos. Vas a completar misiones interactivas para ganar puntos de experiencia (XP) y desbloquear insignias legendarias.</p>
+                        
+                        <div class="welcome-action">
+                            <button class="btn btn-primary btn-pulse" id="btn-comenzar-entrenamiento">
+                                🎬 Iniciar Test Diagnóstico (+50 XP)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Test Diagnóstico Modal (Simulado en la misma sección) -->
+                    <div id="diagnostic-quiz-container" class="card glass hidden">
+                        <div class="quiz-header">
+                            <h3>📋 Test Diagnóstico de Ciber-Hábitos</h3>
+                            <span class="badge">Recompensa: +50 XP</span>
+                        </div>
+                        <p class="quiz-desc">Responde con total sinceridad. Este test evalúa cómo reaccionas ante situaciones cotidianas en internet.</p>
+                        
+                        <div class="quiz-question-block">
+                            <p class="question-text"><strong>Pregunta:</strong> Te llega un correo que dice que tu cuenta de Netflix o Instagram está en riesgo de ser suspendida y debes hacer clic en un enlace para verificar tus datos inmediatamente. ¿Qué haces?</p>
+                            <div class="quiz-options">
+                                <button class="btn btn-option" data-correct="false" data-quiz="diag">Hago clic rápidamente en el enlace y meto mis datos para no perder mi cuenta.</button>
+                                <button class="btn btn-option" data-correct="true" data-quiz="diag">Cierro el correo, no hago clic en nada, e inicio sesión desde la aplicación oficial para verificar.</button>
+                                <button class="btn btn-option" data-correct="false" data-quiz="diag">Reenvío el correo a mis amigos para ver si a ellos también les llegó.</button>
+                            </div>
+                        </div>
+                        <div id="diagnostic-feedback" class="quiz-feedback hidden"></div>
+                    </div>
+
+                    <div class="modules-grid">
+                        <div class="card module-card" data-module="modulo1">
+                            <div class="module-card-header">
+                                <span class="mod-num">MÓDULO 1</span>
+                                <span class="badge badge-teal">Huella Digital</span>
+                            </div>
+                            <h4>👣 Tu Huella en el Ciberespacio</h4>
+                            <p>Toda acción en internet deja un rastro. Aprende a controlar lo que otros ven de ti.</p>
+                            <button class="btn btn-secondary btn-sm btn-go-module" data-target="modulo1">Entrar</button>
+                        </div>
+
+                        <div class="card module-card" data-module="modulo2">
+                            <div class="module-card-header">
+                                <span class="mod-num">MÓDULO 2</span>
+                                <span class="badge badge-purple">Fake News</span>
+                            </div>
+                            <h4>🔍 Detector de Mentiras Digital</h4>
+                            <p>¿Crees todo lo que ves en redes? Domina el checklist de verificación L.E.E.R.</p>
+                            <button class="btn btn-secondary btn-sm btn-go-module" data-target="modulo2">Entrar</button>
+                        </div>
+
+                        <div class="card module-card" data-module="modulo3">
+                            <div class="module-card-header">
+                                <span class="mod-num">MÓDULO 3</span>
+                                <span class="badge badge-pink">Ciberseguridad</span>
+                            </div>
+                            <h4>🛡️ Escudo Cyber y Privacidad</h4>
+                            <p>Aprende a identificar estafas de Phishing y a blindar tus perfiles móviles.</p>
+                            <button class="btn btn-secondary btn-sm btn-go-module" data-target="modulo3">Entrar</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: MÓDULO 1 -->
+                <section id="page-modulo1" class="page-section">
+                    <div class="module-header color-teal">
+                        <h2>👣 Módulo 1: Tu Huella en el Ciberespacio</h2>
+                        <p>Aprende cómo tus likes, comentarios y posts configuran quién eres en el mundo digital.</p>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>¿Sabías qué...?</h3>
+                        <p>Cada vez que subes una foto, das un like o haces una búsqueda, dejas un rastro permanente llamado <strong>Huella Digital</strong>. Aunque borres una publicación, alguien pudo tomarle captura de pantalla. ¡Tu reputación digital es valiosa!</p>
+                    </div>
+
+                    <!-- Reto 1 Interactividad -->
+                    <div class="card glass">
+                        <h3>🕵️‍♂️ Reto Interactivo: El Detective del Pasado</h3>
+                        <p>Simula que buscas tu nombre en Google. Escribe tu nombre en nuestro buscador de simulación y mira qué huella encontraría un reclutador escolar:</p>
+                        
+                        <div class="simulated-search">
+                            <input type="text" id="search-input" placeholder="Escribe tu nombre aquí..." class="custom-input">
+                            <button class="btn btn-primary" id="btn-simular-busqueda">Buscar en la Red</button>
+                        </div>
+
+                        <div id="search-results-sim" class="search-results hidden">
+                            <p>🔎 <strong>Resultados encontrados en la base de datos pública:</strong></p>
+                            <div class="result-item">
+                                <span class="result-title">Perfil de Instagram de [Nombre]</span>
+                                <p class="result-desc">Fotos visibles públicamente. Se identifican comentarios en tono burlón en la publicación de un compañero en 2025.</p>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-title">Resultados de Torneo de Videojuegos Online</span>
+                                <p class="result-desc">[Nombre] participó en un torneo escolar. Perfil asociado a insultos en la sección de comentarios del chat.</p>
+                            </div>
+                            <div class="search-feedback warning">
+                                ⚠️ <strong>Análisis del Escudo:</strong> Tu huella digital actual contiene registros públicos que podrían afectar tu ingreso a becas u ofertas de empleo. ¡Debemos mejorar tu privacidad y Netiqueta!
+                            </div>
+                            <button class="btn btn-success" id="btn-reclamar-reto1">Reclamar Reto (+50 XP)</button>
+                        </div>
+                    </div>
+
+                    <!-- Mini Quiz Mod 1 -->
+                    <div class="card glass">
+                        <h3>🧠 Mini-Quiz del Módulo 1</h3>
+                        <div class="quiz-question-block">
+                            <p class="question-text"><strong>Pregunta:</strong> Tu amigo ha subido una foto graciosa de ti donde sales en una situación ridícula sin consultarte primero. ¿Qué deberías hacer?</p>
+                            <div class="quiz-options">
+                                <button class="btn btn-option" data-correct="false" data-quiz="m1">Me la cobro subiendo una foto peor de él.</button>
+                                <button class="btn btn-option" data-correct="true" data-quiz="m1">Hablo tranquilamente con él de forma privada, le explico que me incomoda y le pido que la retire.</button>
+                                <button class="btn btn-option" data-correct="false" data-quiz="m1">Ignoro la situación, total en 24 horas nadie se acordará.</button>
+                            </div>
+                        </div>
+                        <div id="quiz1-feedback" class="quiz-feedback hidden"></div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: MÓDULO 2 -->
+                <section id="page-modulo2" class="page-section">
+                    <div class="module-header color-purple">
+                        <h2>🔍 Módulo 2: Detector de Mentiras Digital</h2>
+                        <p>No todo lo que brilla en TikTok es oro. Aprende a desenmascarar las noticias falsas.</p>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>El Arma Suprema: El Método L.E.E.R.</h3>
+                        <p>Cuando veas una noticia sorprendente, aplica siempre estos pasos antes de compartirla:</p>
+                        <ul class="styled-list">
+                            <li><strong>L</strong>ocaliza la fuente: ¿Quién lo dice? ¿Es una cuenta verídica o un anónimo?</li>
+                            <li><strong>E</strong>xamina la fecha: ¿Es de hoy o de hace tres años?</li>
+                            <li><strong>E</strong>ncuentra en Google: Busca el titular añadiendo la palabra "Falso" o "Verdad".</li>
+                            <li><strong>R</strong>eacciona con calma: Si te causa demasiada furia o risa, ¡desconfía!</li>
+                        </ul>
+                    </div>
+
+                    <!-- Simulador de Fake News -->
+                    <div class="card glass">
+                        <h3>🕵️‍♂️ Simulador: ¿Mito o Realidad?</h3>
+                        <p>Analiza la siguiente publicación de red social y decide si es <strong>Verdadera</strong> o una <strong>Fake News</strong> aplicando el método L.E.E.R.</p>
+                        
+                        <div class="fake-news-card">
+                            <div class="fake-user">
+                                <span class="avatar">📣</span>
+                                <div>
+                                    <strong>@InfoRapidaNoticiasColombia</strong>
+                                    <span class="handle">Hace 5 minutos - Canal No Verificado</span>
+                                </div>
+                            </div>
+                            <div class="fake-content">
+                                <p>🚨🚨 URGENTE!! Científicos de la Universidad Tecnológica de Bogotá acaban de confirmar que beber agua con limón y ajo cura el COVID-19 y cualquier gripe en menos de 2 horas. El Gobierno lo está ocultando para vender vacunas!! COMPARTE ANTES DE QUE LO BORREN!!! 🚨🚨</p>
+                            </div>
+                        </div>
+
+                        <div class="sim-actions">
+                            <button class="btn btn-danger" id="btn-fake-news-falso">❌ Es Fake News</button>
+                            <button class="btn btn-success" id="btn-fake-news-verdadero">✔️ Es Real</button>
+                        </div>
+                        <div id="fake-news-feedback" class="quiz-feedback hidden"></div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: MÓDULO 3 -->
+                <section id="page-modulo3" class="page-section">
+                    <div class="module-header color-pink">
+                        <h2>🛡️ Módulo 3: Escudo Cyber y Privacidad</h2>
+                        <p>Protégete de las estafas virtuales y blinda la privacidad de tu celular.</p>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>Simulador de Chat: Cuidado con la Pesca (Phishing)</h3>
+                        <p>Estás en tu cuenta de Instagram y recibes un mensaje directo de un usuario con nombre <code>@soporte_instagram_seguro_2026</code>. Analiza el chat e interactúa seleccionando la mejor respuesta:</p>
+                        
+                        <div class="chat-simulator">
+                            <div class="chat-header">
+                                <span class="status-dot"></span>
+                                <strong>Soporte Instagram Oficial (Simulado)</strong>
+                            </div>
+                            <div class="chat-messages" id="chat-box">
+                                <div class="message incoming">
+                                    <p>Estimado usuario, hemos detectado actividad inusual en su perfil. Si no verifica sus datos en las próximas 2 horas, su cuenta será eliminada permanentemente.</p>
+                                </div>
+                                <div class="message incoming">
+                                    <p>Por favor ingrese aquí para confirmar que es el dueño: <span class="fake-link">http://instagram-verificaciones-urgentes.net/login</span></p>
+                                </div>
+                            </div>
+                            <div class="chat-inputs" id="chat-options">
+                                <button class="btn btn-chat-option" data-choice="1">Hacer clic en el enlace e iniciar sesión para evitar que borren mi cuenta.</button>
+                                <button class="btn btn-chat-option" data-choice="2">Preguntarle por qué sospechan de mí e insultar al usuario.</button>
+                                <button class="btn btn-chat-option" data-choice="3">Ignorar el mensaje, no abrir el enlace, y reportar la cuenta como SPAM/Phishing.</button>
+                            </div>
+                        </div>
+                        <div id="chat-feedback" class="quiz-feedback hidden"></div>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>📲 Lista de Ajustes de Seguridad Obligatorios</h3>
+                        <p>Toma tu teléfono celular ahora mismo y realiza estos 3 pasos de ciberseguridad:</p>
+                        <div class="settings-checklist">
+                            <div class="check-item">
+                                <input type="checkbox" id="check-priv" class="cyber-check">
+                                <label for="check-priv"><strong>Paso 1:</strong> Cuenta Privada activa en Instagram/TikTok (Solo te siguen amigos reales).</label>
+                            </div>
+                            <div class="check-item">
+                                <input type="checkbox" id="check-2fa" class="cyber-check">
+                                <label for="check-2fa"><strong>Paso 2:</strong> Verificación en Dos Pasos (2FA) activada (Evita robos de cuenta).</label>
+                            </div>
+                            <div class="check-item">
+                                <input type="checkbox" id="check-pass" class="cyber-check">
+                                <label for="check-pass"><strong>Paso 3:</strong> Contraseñas fuertes (No usar tu fecha de nacimiento ni nombres fáciles).</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary hidden" id="btn-reclamar-shield">Reclamar Insignia de Escudo (+150 XP)</button>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: MÓDULO 4 -->
+                <section id="page-modulo4" class="page-section">
+                    <div class="module-header color-gold">
+                        <h2>👑 Módulo 4: El Gran Reto Final Cyber-Héroes</h2>
+                        <p>Une fuerzas con tus compañeros para educar a otros y consolidarte como Leyenda Digital.</p>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>🚨 La Situación Problema</h3>
+                        <p>Los alumnos de 6° grado del colegio están siendo víctimas de estafas virtuales que les prometen "diamantes gratis para juegos", perdiendo el acceso a sus cuentas y el control de su identidad online. ¡Es hora de actuar!</p>
+                        
+                        <h4>Tu Misión Colaborativa:</h4>
+                        <ol class="styled-list">
+                            <li>Forma un equipo de <strong>3 Cyber-Héroes</strong> de tu salón.</li>
+                            <li>Diseñen una **Infografía** o **Volante Digital** en Canva que contenga <strong>3 recomendaciones clave</strong> de ciberseguridad escritas en un lenguaje claro para niños de 6° grado.</li>
+                            <li>Suban el enlace de su infografía de Canva en el formulario de abajo y compartan la imagen en el Padlet de la clase.</li>
+                        </ol>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>📤 Envía tu Proyecto Final</h3>
+                        <form id="project-form">
+                            <div class="form-group">
+                                <label for="team-names">Nombres de los 3 Integrantes:</label>
+                                <input type="text" id="team-names" required placeholder="Ej: Diana Reyes, Luis López, Carlos Ortiz" class="custom-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="project-link">Enlace de la Infografía (Canva):</label>
+                                <input type="url" id="project-link" required placeholder="https://www.canva.com/design/..." class="custom-input">
+                            </div>
+                            <button type="submit" class="btn btn-success">Enviar Campaña Final (+200 XP)</button>
+                        </form>
+                        <div id="project-feedback" class="quiz-feedback hidden"></div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: LOGROS -->
+                <section id="page-logros" class="page-section">
+                    <div class="module-header">
+                        <h2>🏆 Tu Galería de Medallas</h2>
+                        <p>Visualiza las insignias de Cyber-Héroe que has desbloqueado en tu entrenamiento.</p>
+                    </div>
+
+                    <div class="badges-gallery">
+                        <div class="badge-item locked" id="badge-diagnostico">
+                            <div class="badge-icon">📋</div>
+                            <h5>Recluta Iniciado</h5>
+                            <p class="badge-desc">Completaste el test de ciber-hábitos inicial.</p>
+                            <span class="status-label">Bloqueada</span>
+                        </div>
+
+                        <div class="badge-item locked" id="badge-huella">
+                            <div class="badge-icon">🛡️</div>
+                            <h5>Huella Limpia</h5>
+                            <p class="badge-desc">Superaste el reto y mini-quiz de huella digital.</p>
+                            <span class="status-label">Bloqueada</span>
+                        </div>
+
+                        <div class="badge-item locked" id="badge-verificacion">
+                            <div class="badge-icon">🔍</div>
+                            <h5>Detective Antimentiras</h5>
+                            <p class="badge-desc">Detectaste la Fake News con el método L.E.E.R.</p>
+                            <span class="status-label">Bloqueada</span>
+                        </div>
+
+                        <div class="badge-item locked" id="badge-ciberseguridad">
+                            <div class="badge-icon">👾</div>
+                            <h5>Escudo Antihackers</h5>
+                            <p class="badge-desc">Evitaste la estafa de Phishing y configuraste tus redes.</p>
+                            <span class="status-label">Bloqueada</span>
+                        </div>
+
+                        <div class="badge-item locked" id="badge-legendario">
+                            <div class="badge-icon">👑</div>
+                            <h5>Cyber-Héroe Legendario</h5>
+                            <p class="badge-desc">Entregaste la campaña escolar en Canva.</p>
+                            <span class="status-label">Bloqueada</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- NOTIFICACIÓN DE LOGRO / LEVEL UP (Pop-up dinámico) -->
+        <div id="achievement-modal" class="achievement-modal hidden">
+            <div class="modal-content glass">
+                <span class="modal-close" id="modal-close-btn">&times;</span>
+                <div class="modal-body">
+                    <div class="celebration-icon" id="modal-badge-icon">🏆</div>
+                    <h3 id="modal-title">¡LOGRO DESBLOQUEADO!</h3>
+                    <p id="modal-message">Has ganado una nueva insignia y sumado puntos de experiencia.</p>
+                    <button class="btn btn-primary" id="modal-action-btn">¡Súper!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIE DE PÁGINA: Créditos escolares -->
+        <footer class="app-footer">
+            <p>Diseño Pedagógico bajo el Modelo ADDIE para la Institución Educativa de Colombia.</p>
+            <p>Hecho con ❤️ para estudiantes de Grado 9°.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
